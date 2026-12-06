@@ -3790,11 +3790,12 @@ mark {
   min-width: 0;
 }
 
-/* Masked hover overlay: explicit foreground layer, no negative stacking. */
+/* Masked hover overlay: solid brand-color fill beneath readable button labels. */
 :is(.header-button, .header-help-button, .toolbar-button, .secondary-button, .danger-button, .variables-screen-action-btn, .node-add-choice-button, .preview-choice-button, .chat-reply-button) {
   position: relative;
   isolation: isolate;
-  --reveal-tint: rgba(129,140,248,.38);
+  background-color: var(--surface-card);
+  --reveal-tint: var(--accent-primary);
 }
 :is(.header-button, .header-help-button, .toolbar-button, .secondary-button, .danger-button, .variables-screen-action-btn, .node-add-choice-button, .preview-choice-button, .chat-reply-button)::before {
   content: "";
@@ -3802,7 +3803,7 @@ mark {
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 1;
+  z-index: -1;
   background: var(--reveal-tint);
   -webkit-mask: url("https://raw.githubusercontent.com/robin-dela/css-mask-animation/master/img/urban-sprite.png") 100% 0 / 3000% 100% no-repeat;
   mask: url("https://raw.githubusercontent.com/robin-dela/css-mask-animation/master/img/urban-sprite.png") 100% 0 / 3000% 100% no-repeat;
@@ -3815,9 +3816,10 @@ mark {
   mask-position: 0 0;
   transition: mask-position .7s steps(29), -webkit-mask-position .7s steps(29), opacity 0s;
 }
-.header-button, .header-help-button { --reveal-tint: rgba(155,94,239,.48); }
-.danger-button { --reveal-tint: rgba(250,96,109,.32); }
-.preview-choice-button, .chat-reply-button { --reveal-tint: rgba(34,211,238,.28); }
+.header-button { --reveal-tint: var(--brand-purple); }
+.header-help-button, .header-button--active { --reveal-tint: var(--brand-purple-bright); }
+.danger-button { --reveal-tint: #a52e46; }
+.preview-choice-button, .chat-reply-button { --reveal-tint: #126579; }
 .header-button:hover:not(:disabled), .header-help-button:hover:not(:disabled) { border-color: var(--brand-purple-bright); }
 @media (prefers-reduced-motion: reduce) {
   :is(.header-button, .header-help-button, .toolbar-button, .secondary-button, .danger-button, .variables-screen-action-btn, .node-add-choice-button, .preview-choice-button, .chat-reply-button)::before, :is(.header-button, .header-help-button, .toolbar-button, .secondary-button, .danger-button, .variables-screen-action-btn, .node-add-choice-button, .preview-choice-button, .chat-reply-button):hover:not(:disabled)::before { transition: none; }
