@@ -1,8 +1,8 @@
-name: Deploy StoryPlay and redesign preview
+name: Deploy StoryPlay
 
 on:
   push:
-    branches: ["main", "redesign/dual-editor"]
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -24,12 +24,6 @@ jobs:
           ref: main
           path: production
 
-      - name: Checkout redesign preview
-        uses: actions/checkout@v4
-        with:
-          ref: redesign/dual-editor
-          path: redesign
-
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -41,23 +35,10 @@ jobs:
           npm ci
           npm run build
 
-      - name: Build isolated redesign preview
-        working-directory: redesign
-        env:
-          VITE_STORYPLAY_PREVIEW: "true"
-        run: |
-          npm ci
-          npm run build -- --base=/StoryPlay/preview/
-
-      - name: Add preview under separate URL
-        run: |
-          mkdir -p production/dist/preview
-          cp -R redesign/dist/. production/dist/preview/
-
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload both sites
+      - name: Upload production site
         uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
