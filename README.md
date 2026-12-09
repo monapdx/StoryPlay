@@ -1,4 +1,4 @@
-# StoryPlay
+# 𝐒𝐓𝐎𝐑𝐘𝐏𝐋𝐀𝐘
 
 <img src="https://raw.githubusercontent.com/monapdx/StoryPlay/refs/heads/main/screenshots/storyplay-banner.png"> 
 
@@ -10,11 +10,11 @@ Create **branching stories**, chat fiction, RPG dialogue, escape rooms, personal
 
 Design visually, preview instantly, organize characters and variables, validate your project with **built-in diagnostics**, and **export your work** as structured JSON.
 
-## Screenshot
+## 𝐒𝐂𝐑𝐄𝐄𝐍𝐒𝐇𝐎𝐓
 
 <img src="https://raw.githubusercontent.com/monapdx/StoryPlay/refs/heads/main/screenshots/new-story.png">
 
-## Contents
+## 𝐂𝐎𝐍𝐓𝐄𝐍𝐓𝐒
 
 - [StoryPlay](#storyplay)
   - [Block types](#block-types)
@@ -27,16 +27,16 @@ Design visually, preview instantly, organize characters and variables, validate 
   - [Changelog](#changelog)
   - [Planned features](#planned-features)
 
-## Block types
+## 𝐁𝐋𝐎𝐂𝐊 𝐓𝐘𝐏𝐄𝐒
 
-### Story blocks
+### 𝐒𝐓𝐎𝐑𝐘 𝐁𝐋𝐎𝐂𝐊𝐒
 
 - **Narrative** — Body text plus branching **choices** (label, target node, optional **conditions** and **effects** on variables).
 - **Chat** — The block content is the **opening message** the player receives (`Name: message`). Choices on a chat block are **chat replies** (not normal go-to choices): each has a reply button, optional player bubble text, and a unique **NPC response**. The NPC speaker is taken from the opening message when you omit a `Name:` prefix. Set **Exit to block after this reply** when that turn should leave the chat and continue the story.
 - **Timed** — **Countdown**; at zero the preview can jump to a **timeout target** node and apply **timeout effects** (same effect model as choices).
 - **Ending** — Typically has no choices; used as a terminal beat.
 
-### Mini-game blocks
+### 𝐌𝐈𝐍𝐈-𝐆𝐀𝐌𝐄 𝐁𝐋𝐎𝐂𝐊𝐒
 
 Edited in the sidebar summary plus a **full-screen mini-game editor** (header: **Open Mini-Game Editor** when a mini-game node is selected):
 
@@ -44,7 +44,7 @@ Edited in the sidebar summary plus a **full-screen mini-game editor** (header: *
 - **Persuasion** — Score, threshold, turns, dialogue lines with deltas; **success** / **failure** branch node ids and optional score/success variables.
 - **Choice weighting** — Distribute a fixed **point budget** across options; optional **result variable**, **variable prefix**, and exact-total lock.
 
-## Characters and reference tokens
+## 𝐂𝐇𝐀𝐑𝐀𝐂𝐓𝐄𝐑𝐒 & 𝐑𝐄𝐅𝐄𝐑𝐄𝐍𝐂𝐄 𝐓𝐎𝐊𝐄𝐍𝐒
 
 Define characters once in the full-screen **Characters** workspace (`{ id, name, description, aliases }`).
 
@@ -52,7 +52,7 @@ Insert **`{{character:char_id.name}}`** tokens into block content, choice labels
 
 Use **Insert character** in text fields for a dropdown that inserts tokens at the cursor and shows a live preview when tokens are present.
 
-## Built-in demo stories
+## 𝐃𝐄𝐌𝐎 𝐒𝐓𝐎𝐑𝐈𝐄𝐒
 
 New projects start **blank** (empty canvas). Load a starter from **Example stories** in the header (with confirmation if you already have content):
 
@@ -62,7 +62,7 @@ New projects start **blank** (empty canvas). Load a starter from **Example stori
 - `Escape Room` (chat + timed + key logic)
 - `Guild Audition` (trait picker → persuasion → choice weighting → gated endings)
 
-## Features
+## 𝐅𝐄𝐀𝐓𝐔𝐑𝐄𝐒
 
 - **Graph canvas** (React Flow): add nodes, drag positions, draw connections from handles to create choices, **search**, **minimap**, **controls**, background grid.
 - **Block inspector**: title, `blockType`, collapsible content (narrative / chat / ending / mini-game prompt), timed timer + timeout wiring.
@@ -76,17 +76,17 @@ New projects start **blank** (empty canvas). Load a starter from **Example stori
 - **Import Project** (header): validate and replace the current project from a StoryPlay JSON file.
 - **Documentation** (`#/docs`): wiki-style in-app guides (white reading layout)—getting started, block types, variables, import/export, JSON format, shortcuts, and more.
 
-## Export
+## 𝐄𝐗𝐏𝐎𝐑𝐓
 
 The file includes `formatVersion`, optional `exportedAt`, and `story: { variables, variableMeta?, characters?, nodes }` (same shape as editor state). Variables may hold JSON primitives, arrays, or objects used by mini-game results. Imports are checked against the canonical v1 JSON Schema and then receive separate graph-integrity validation. TypeScript wire types are generated with `npm run schema:types`. **Edges** are not stored; they are implied by node destinations such as `choices[].targetNodeId`, `continueNodeId`, and timeout/success/failure targets.
 
-## Tech stack
+## 𝐓𝐄𝐂𝐇 𝐒𝐓𝐀𝐂𝐊
 
 React · Vite · React Flow · JavaScript · TypeScript (mini-game block views and `src/types`)
 
 <img src="https://raw.githubusercontent.com/monapdx/StoryPlay/refs/heads/main/diagram.png">
 
-## Running locally
+## 𝐑𝐔𝐍𝐍𝐈𝐍𝐆 𝐋𝐎𝐂𝐀𝐋𝐋𝐘
 
 ```bash
 npm install
@@ -100,22 +100,12 @@ Then open [http://localhost:5173](http://localhost:5173).
 
 **Itch.io build:** [https://monapdx.itch.io/storyplay](https://monapdx.itch.io/storyplay) — click **Run tool** on the project page.
 
-### Deploy to itch.io
 
-See [docs/ITCH-DEPLOY.md](docs/ITCH-DEPLOY.md). Quick commands:
-
-```bash
-npm run deploy:itch      # build + butler push
-npm run verify:itch      # check live embed is current
-```
-
-If **Run tool** still shows an old UI after deploy, delete the old manual `storyplay-html.zip` on the [itch edit page](https://itch.io/game/edit/4386018) so the Butler `html` channel is used.
-
-## Changelog
+## 𝐂𝐇𝐀𝐍𝐆𝐄𝐋𝐎𝐆
 
 See [CHANGELOG.md](CHANGELOG.md) for release notes and notable changes.
 
-## Planned features
+## 𝐏𝐋𝐀𝐍𝐍𝐄𝐃 𝐅𝐄𝐀𝐓𝐔𝐑𝐄𝐒
 
 - **Import** v1 JSON into the editor (with validation and clear errors).
 - **Runtime** application of **enter effects** on node entry (data exists today; Play Preview does not run them).
